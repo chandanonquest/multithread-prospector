@@ -31,6 +31,21 @@ flowchart TD
 
 ---
 
+## Visual Workflow Walkthrough
+
+Follow the complete end-to-end journey—from **ICP generation** and **preference calibration** through **3-tier multi-thread orchestration** and **17-column Google Sheets sync**—in the [Full Stage-by-Stage Walkthrough](docs/WALKTHROUGH.md).
+
+| Stage | Highlights | Preview |
+| :--- | :--- | :---: |
+| **1. ICP Generation** | Extracts value wedge & 6-dimension boundaries into Apollo search filters (`sample_icp.json`). | ![Stage 1 - ICP Generation](docs/screenshots/01_icp_generation.png) |
+| **2. Preferences & Security Gate** | Calibrates verticals/tiers, runs `verify_no_secrets.py`, and enforces masked API key confirmation. | ![Stage 2 - Preferences & Gate](docs/screenshots/02_preference_selection_gate.png) |
+| **5. Multi-Thread Swarm** | Fans out parallel workers across Managers -> Directors -> VPs with role-anchored hooks. | ![Stage 5 - Multi-Thread Ladder](docs/screenshots/05_multithread_swarm_ladder.png) |
+| **6. Live-Call Output** | Syncs a styled, frozen-header 17-column Google Sheet (`sheets_logger.py`), CSV fallback & Slides PDF. | ![Stage 6 - Google Sheets Output](docs/screenshots/06_sheets_output_and_deck.png) |
+
+> See all 6 annotated stages (including Company Suitability Scoring and Deep Dossier Generation) in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+
+---
+
 ## Repository Structure
 
 ```text
@@ -45,6 +60,9 @@ flowchart TD
 │   └── PULL_REQUEST_TEMPLATE.md # Standard PR checklist and quality gates
 ├── config/
 │   └── credentials.example.json # Safe template for local credentials
+├── docs/
+│   ├── screenshots/             # Annotated workflow stage screenshots
+│   └── WALKTHROUGH.md           # End-to-end visual workflow walkthrough
 ├── examples/
 │   ├── dossiers/                # Example target company intelligence dossiers
 │   ├── sample_icp.json          # Example ICP & offering configuration
